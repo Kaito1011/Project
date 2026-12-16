@@ -9,7 +9,7 @@
 
     <meta name="theme-color" content="#180d24">
 
-    <title>A Letter for You 💜</title>
+    <title>When We Finally Met | A Letter for You 💜</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -879,6 +879,169 @@
                 translateY(-3px);
         }
 
+        .memory-polaroid {
+            --photo-tilt: 0deg;
+            margin: 0;
+            padding: 11px 11px 17px;
+            border: 1px solid rgba(110, 61, 137, 0.12);
+            background: #fffdfb;
+            box-shadow: 0 12px 30px rgba(46, 26, 54, 0.16);
+            transform: rotate(var(--photo-tilt));
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .memory-polaroid:nth-child(4n + 1) {
+            --photo-tilt: -2deg;
+        }
+
+        .memory-polaroid:nth-child(4n + 2) {
+            --photo-tilt: 1.5deg;
+        }
+
+        .memory-polaroid:nth-child(4n + 3) {
+            --photo-tilt: -1deg;
+        }
+
+        .memory-polaroid:hover {
+            z-index: 1;
+            box-shadow: 0 18px 38px rgba(46, 26, 54, 0.24);
+            transform: translateY(-5px) rotate(0);
+        }
+
+        .memory-photo-button {
+            display: block;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+            border: 0;
+            background: #eee7ef;
+            cursor: zoom-in;
+        }
+
+        .memory-photo-button:focus-visible {
+            outline: 3px solid #8a58a0;
+            outline-offset: 3px;
+        }
+
+        .memory-photo-button img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+        }
+
+        .memory-caption {
+            display: block;
+            padding-top: 14px;
+            color: #765f7c;
+            font-size: 12px;
+            font-style: italic;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .featured-memory {
+            width: min(100%, 520px);
+            margin: 0 auto 38px;
+            padding: 14px 14px 18px;
+            border-color: rgba(200, 167, 232, 0.48);
+            background:
+                linear-gradient(
+                    145deg,
+                    #fffdfb,
+                    #f7effa
+                );
+            box-shadow:
+                0 20px 46px rgba(46, 26, 54, 0.2),
+                0 0 34px rgba(111, 61, 137, 0.24);
+            transform: rotate(-1deg);
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .featured-memory .memory-photo-button img {
+            height: auto;
+            max-height: 440px;
+        }
+
+        .featured-memory .memory-caption {
+            padding-top: 16px;
+            color: #673c76;
+            font-family: "Great Vibes", cursive;
+            font-size: clamp(24px, 3vw, 32px);
+            font-style: normal;
+        }
+
+        .featured-memory:hover {
+            box-shadow:
+                0 24px 54px rgba(46, 26, 54, 0.26),
+                0 0 42px rgba(111, 61, 137, 0.32);
+            transform: translateY(-4px) rotate(0);
+        }
+
+        .photo-viewer {
+            width: min(94vw, 1100px);
+            max-width: none;
+            max-height: 94vh;
+            padding: 24px;
+            overflow: auto;
+            border: 1px solid rgba(200, 167, 232, 0.45);
+            border-radius: 10px;
+            background: #180d24;
+            color: #f8efff;
+            box-shadow: 0 25px 90px rgba(0, 0, 0, 0.55);
+        }
+
+        .photo-viewer[open] {
+            display: grid;
+            justify-items: center;
+            gap: 12px;
+        }
+
+        .photo-viewer::backdrop {
+            background: rgba(12, 6, 18, 0.88);
+            backdrop-filter: blur(7px);
+        }
+
+        .photo-viewer img {
+            display: block;
+            max-width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
+        }
+
+        .photo-viewer p {
+            color: #d7bfdc;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .photo-viewer form {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .photo-viewer-close {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            background: rgba(24, 13, 36, 0.85);
+            color: #fff;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .photo-viewer-close:focus-visible {
+            outline: 3px solid #edb5e9;
+            outline-offset: 3px;
+        }
+
         /* =========================
            BACKGROUND PETALS
         ========================= */
@@ -1014,6 +1177,28 @@
                 text-align: left;
             }
 
+            .memory-polaroid {
+                width: min(100%, 520px);
+                margin: 0 auto;
+                transform: none;
+            }
+
+            .memory-polaroid:hover {
+                transform: translateY(-3px);
+            }
+
+            .memory-photo-button img {
+                height: clamp(230px, 82vw, 320px);
+            }
+
+            .photo-viewer {
+                padding: 18px 12px;
+            }
+
+            .photo-viewer img {
+                max-height: 72vh;
+            }
+
             .rose {
                 font-size:
                     22px !important;
@@ -1066,30 +1251,20 @@
         id="intro">
 
         <div class="small-text">
-            A little something
+            A page from our story
         </div>
 
         <h1>
-
-            Open this when<br>
-
-            you're ready,
-            <span>Lablab.</span>
-
+            When We Finally<br>
+            <span>Met</span>
         </h1>
 
         <p>
-
-            I wanted to give you something
-            that feels a little more personal
-            than just another message on a screen.
-
+            Two days together, countless memories I'll always keep.
         </p>
 
         <div class="hint">
-
             ↓ there's something waiting for you
-
         </div>
 
     </section>
@@ -1138,38 +1313,37 @@
         <article class="letter-paper">
 
             <div class="letter-date">
-
-                For you, Lablab 💜
-
+                For the memories we made together
             </div>
 
             <h2>
-
-                Dear, Lablab
-
+                My dearest Abigail,
             </h2>
 
+            <figure class="memory-polaroid featured-memory">
+                <button
+                    class="memory-photo-button"
+                    type="button"
+                    data-full-image="images/meeting-memories/main-picture.jpeg"
+                    data-photo-caption="One of my favorite memories with you. ♡"
+                    aria-label="View the featured photograph larger">
+                    <img
+                        src="images/meeting-memories/main-picture.jpeg"
+                        alt="Photograph of Abigail and Eien together"
+                        loading="lazy"
+                        decoding="async">
+                </button>
+                <figcaption class="memory-caption">
+                    One of my favorite memories with you. ♡
+                </figcaption>
+            </figure>
+
             <p>
-
-                I just want to tell you something that
-                has been on my mind. I know that sometimes,
-                when someone gives too much attention or
-                expresses their feelings strongly, it can
-                feel like lovebombing. I understand if you
-                ever think that about me, and I don’t blame
-                you for being careful with your feelings.
-
+                Remember when we finally got to see each other in person? After all those conversations, messages, and days of being miles apart, we finally got to share the same space, look at each other, and make memories that weren't just through a screen.
             </p>
 
             <p>
-
-                But I want you to know that what I feel
-                for you is genuine. I’m not saying these
-                things just because everything between us
-                is still new, and I’m not trying to rush
-                you into anything. I simply want to be
-                honest about how I feel.
-
+                It was only two days, but honestly, those two days became something I'll always treasure. Maybe to other people, two days isn't that long, but to me, it meant so much. After waiting and imagining what it would feel like to finally be together, I got to experience it with you.
             </p>
 
             <div class="heart">
@@ -1177,86 +1351,43 @@
             </div>
 
             <p>
-
-                I don’t want you to feel pressured to
-                believe me just because I say that I love
-                you. I would rather show you through the
-                way I treat you, the way I listen to you,
-                and the way I continue choosing to know
-                you more each day.
-
+                I loved getting to spend those moments with you. The little conversations, the laughter, the time we shared, and simply having you there beside me. I wish we could have paused time for a little while longer. Not because those two days weren't enough to make me happy, but because being with you made me wish for more.
             </p>
 
             <p>
-
-                I know that words can be easy to say.
-                That’s why I don’t want my words to be
-                the only proof of what I feel. I want
-                my actions, patience, and consistency
-                to speak for me too.
-
+                You know what's funny? Before we met, I could only imagine what it would be like to spend time with you in person. Now, I have actual memories to look back on. I have photographs that remind me that it really happened, that we really got to meet, and that the person I've been missing from afar was right there with me.
             </p>
 
             <p>
-
-                So if you ever doubt whether I’m being
-                genuine, I hope you remember that I’m
-                not here just for the excitement of
-                something new. I genuinely enjoy having
-                you in my life. I love our random
-                conversations, our laughs, our games,
-                our flirting, and even those simple
-                moments when we just talk about nothing.
-
+                Sometimes, I look at those pictures and wish I could go back to those moments, even just for a little while. But I also remind myself that those memories aren't going anywhere. They're ours, and no amount of distance can take away the fact that we experienced them together.
             </p>
 
             <p>
-
-                I don't know exactly where this will
-                take us, but I know that I want to keep
-                getting to know you. I want to experience
-                more moments with you, even if for now
-                there's still distance between us.
-
+                Thank you for spending those two days with me, Abigail. Thank you for making those moments special without even having to do anything extraordinary. Your presence alone was already something I was grateful for.
             </p>
 
             <p>
-
-                And if one day we finally get the chance
-                to meet, I hope we can look back at this
-                little chapter and smile at how everything
-                started.
-
+                I know we'll have to go back to our usual routine, with screens between us and distance separating our days. But this time, things feel a little different. Because now, I don't just have an imagination of what being with you feels like. I have memories. I have pictures. I have moments I can look back on whenever I miss you.
             </p>
 
             <p>
-
-                Until then, I'll keep choosing to be here,
-                to be honest with you, and to appreciate
-                every moment we have.
-
+                And hopefully, those two days are only the beginning. I want more walks, more conversations beside each other, more laughter, more photographs, and more ordinary days that become special simply because we're together.
             </p>
 
             <p>
+                Until the next time I get to see you, I'll keep these memories close to my heart.
+            </p>
 
-                I love you always, in all ways ❤️
-
+            <p>
+                I love you, pretty girl. I'm so glad we finally got to meet. ♡
             </p>
 
             <div class="signature">
-
-                <span>
-                    Always,
-                </span>
-
-                <strong>
-                    Your Lablab
-                </strong>
-
+                <span>Always,</span>
+                <strong>Your Eien.</strong>
             </div>
 
         </article>
-
 
         <div class="bottom-message">
 
@@ -1276,6 +1407,13 @@
 
     </main>
 
+    <dialog class="photo-viewer" id="photoViewer" aria-label="Enlarged memory photograph">
+        <form method="dialog">
+            <button class="photo-viewer-close" type="submit" aria-label="Close enlarged photograph">×</button>
+        </form>
+        <img id="photoViewerImage" alt="">
+        <p id="photoViewerCaption"></p>
+    </dialog>
 
     <script>
 
@@ -1525,6 +1663,39 @@
             createPetal,
             900
         );
+
+        const photoViewer =
+            document.getElementById("photoViewer");
+
+        const photoViewerImage =
+            document.getElementById("photoViewerImage");
+
+        const photoViewerCaption =
+            document.getElementById("photoViewerCaption");
+
+        document
+            .querySelectorAll(".memory-photo-button")
+            .forEach((photoButton) => {
+                photoButton.addEventListener("click", () => {
+                    photoViewerImage.src = photoButton.dataset.fullImage;
+                    photoViewerImage.alt = photoButton.querySelector("img").alt;
+                    photoViewerCaption.textContent = photoButton.dataset.photoCaption;
+                    photoViewer.showModal();
+                });
+            });
+
+        photoViewer.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                photoViewer.close();
+            }
+        });
+
+        photoViewer.addEventListener("click", (event) => {
+            if (event.target === photoViewer) {
+                photoViewer.close();
+            }
+        });
 
     </script>
 
